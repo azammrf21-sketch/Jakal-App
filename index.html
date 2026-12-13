@@ -1160,14 +1160,14 @@ function enterApp(isNew){
   Object.keys(S.done||{}).forEach(k=>{ if(k.endsWith("-speak")){ S.done[k.replace(/-speak$/,"-grammar")]=true; delete S.done[k]; } });
   maintainStreak(); todaysQuests(); save();
   $("#auth").classList.add("hidden"); $("#app").classList.remove("hidden");
-  $("#sideNav").innerHTML=NAV.map(n=>`<button class="navbtn" data-r="${n[0]}"><span class="e">${n[1]}</span>${n[2]}</button>`).join("")+`<div style="margin-top:14px" class="card small"><b>📲 Jadikan aplikasi</b><p class="muted" style="margin:4px 0 8px">Pasang di layar utama HP-mu.</p><button class="btn btn-white btn-sm btn-block" onclick="showInstall(true)">Cara pasang</button></div>`;
+  $("#sideNav").innerHTML=NAV.map(n=>`<button class="navbtn" data-r="${n[0]}"><span class="e">${n[1]}</span>${n[2]}</button>`).join("")+`<div style="margin-top:14px" class="card small"><b>📲 Jadikan aplikasi</b><p class="muted" style="margin:4px 0 8px">Pasang di layar utama HP-mu.</p><button class="btn btn-white btn-sm btn-block" onclick="showInstall(true)">Cara pasang</button></div><div style="margin-top:10px" class="card small"><b>🎓 Lanjut les bareng Jakal</b><p class="muted" style="margin:4px 0 8px">Naik level lebih cepat bareng tutor.</p><button class="btn btn-green btn-sm btn-block" onclick="showLanjutLes()">Chat admin</button></div>`;
   $("#bottomNav").innerHTML=NAV.map(n=>`<button data-r="${n[0]}"><span class="e">${n[1]}</span>${n[0]==="club"?"Club":n[2]}</button>`).join("");
   $$("[data-r]").forEach(b=>b.onclick=()=>go(b.dataset.r));
   $("#tStreak").onclick=()=>showStreakInfo(); $("#tXP").onclick=()=>go("peringkat"); $("#tLevel").onclick=()=>go("profil");
   $("#fab").onclick=()=>addWordModal();
   if(!location.hash) location.hash="#/belajar"; else render();
   refreshTop();
-  if(!completeProfileIfNeeded()){ if(isNew) setTimeout(()=>welcomeModal(),400); else setTimeout(()=>maybeInstall(),2500); }
+  if(!completeProfileIfNeeded()){ if(isNew) setTimeout(()=>welcomeModal(),400); else setTimeout(()=>{ if(!maybeLanjutLes()) maybeInstall(); },2500); }
 }
 function go(r){ location.hash="#/"+r; }
 window.addEventListener("hashchange",()=>{ if(S) render(); });
@@ -1787,6 +1787,29 @@ function showInstall(manual){
     bindNow();
     $("#instLater",m).onclick=()=>{ S.installSnooze=Date.now()+3*86400000; save(); closeModal(); };
   },{sheet:true});
+}
+
+/* ===================== CTA LANJUT LES (pop-up ke WhatsApp admin) ===================== */
+const LANJUT_SNOOZE_HARI=7;   // "Nanti saja" -> muncul lagi setelah 7 hari
+const LANJUT_SETELAH_CHAT=30; // sudah chat admin -> muncul lagi setelah 30 hari
+function lanjutWA(){ const p=S.profile||{};
+  return `https://wa.me/${CONFIG.ADMIN_WA}?text=${encodeURIComponent("Halo admin Les Inggris Jakal, saya "+(p.nama||"")+" (level "+(p.level||"-")+", "+(p.email||"")+"). Saya mau lanjut les bareng Les Inggris Jakal untuk program ... . Boleh minta info?")}`; }
+function maybeLanjutLes(force){
+  if(!S||!S.profile||S.profile.statusAkun!=="aktif") return false;
+  if($("#modalRoot").innerHTML) return false;
+  if(!force){ if((S.lanjutSnooze||0)>Date.now()) return false; if(Date.now()-(S.createdAt||0)<2*86400000) return false; }
+  showLanjutLes(); return true;
+}
+function showLanjutLes(){
+  const p=S.profile, nama=(p.nama||"").split(" ")[0];
+  modal(`<div style="text-align:center"><div class="mascot" data-m="wave"></div>
+    <h3>Lanjut les bareng Jakal, ${h(nama||"kak")}? 🚀</h3>
+    <p class="muted small">Latihan di aplikasi sudah keren! Biar naik dari <b>${h(p.level||"A1")}</b> ke level berikutnya lebih cepat, lanjutkan kelas bareng tutor Les Inggris Jakal. Admin siap bantu pilih program & jadwal.</p></div>
+    <a class="btn btn-green btn-block" id="llGo" target="_blank" rel="noopener" href="${lanjutWA()}">💬 Chat admin di WhatsApp</a>
+    <button class="btn btn-ghost btn-block" id="llLater" style="margin-top:6px">Nanti saja</button>`, m=>{
+      $("#llGo",m).onclick=()=>{ S.lanjutSnooze=Date.now()+LANJUT_SETELAH_CHAT*86400000; save(); setTimeout(closeModal,300); };
+      $("#llLater",m).onclick=()=>{ S.lanjutSnooze=Date.now()+LANJUT_SNOOZE_HARI*86400000; save(); closeModal(); };
+    },{sheet:true});
 }
 
 /* ===================== BOOT ===================== */
