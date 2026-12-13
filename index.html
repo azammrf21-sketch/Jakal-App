@@ -862,8 +862,8 @@ async function recordedUrl(text){
 }
 async function ttsUrl(text,voice){ return `${CONFIG.SUPABASE_URL}/storage/v1/object/public/tts/${voice}/${await sha(CONFIG.TTS_MODEL+"|"+text)}.mp3`; }
 function playUrl(url,slow){ return new Promise((res,rej)=>{ const a=new Audio(); CUR_AUDIO=a; let done=false;
-  a.oncanplay=()=>{ if(done) return; done=true; a.playbackRate=slow?.75:1; try{ a.preservesPitch=true; }catch(e){} a.play().then(()=>res(a)).catch(rej); };
-  a.onerror=()=>{ if(!done){ done=true; rej(new Error("404")); } }; a.src=url; }); }
+  a.oncanplay=()=>{ if(done) return; done=true; a.playbackRate=slow?.75:1; try{ a.preservesPitch=true; }catch(e){} a.play().then(()=>res(a)).catch(e=>{ if(CUR_AUDIO===a) CUR_AUDIO=null; rej(e); }); };
+  a.onerror=()=>{ if(!done){ done=true; if(CUR_AUDIO===a) CUR_AUDIO=null; rej(new Error("404")); } }; a.src=url; }); }
 const ttsVoice=()=>(S&&S.settings&&S.settings.accent==="en-GB")?"uk":"us";
 async function say(text,slow=false){
   stopSpeech(); text=String(text||"").trim(); if(!text) return;
