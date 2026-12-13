@@ -107,6 +107,8 @@ h1,h2,h3,h4{margin:0;line-height:1.2;letter-spacing:-.01em}
 .main{min-width:0}
 .rail{position:sticky;top:76px;align-self:start;display:flex;flex-direction:column;gap:16px}
 .bottomnav{display:none}
+.only-phone{display:none}
+@media (max-width:760px){.only-phone{display:flex}}
 @media (max-width:1020px){.layout{grid-template-columns:200px 1fr}.rail{display:none}}
 @media (max-width:760px){
   .layout{grid-template-columns:1fr;padding:14px 14px calc(var(--nav-h) + var(--safe-b) + 24px)}
@@ -1233,6 +1235,7 @@ function renderHome(){
   ${(()=>{ const t=tipOfDay(); return `<div class="tipcard" style="margin-top:12px"><div class="small" style="font-weight:800;color:var(--red)">💡 TIPS HARI INI · ${t[0]}</div><h4 style="margin-top:4px">${h(t[1])}</h4><div class="f">${h(t[2])}</div><div class="x"><i>${h(t[3])}</i></div><button class="btn btn-ghost btn-sm" style="padding:6px 0" onclick="tipLevel='${t[0]}';go('tips')">Kuis level ${t[0]} →</button></div>`; })()}
   <div class="only-mobile" style="margin-top:14px">${streakCard()}</div>
   <div class="only-mobile" style="margin-top:12px">${questCard()}</div>
+  <div class="card only-phone" style="margin-top:12px;gap:12px;align-items:center;background:linear-gradient(135deg,#EAF7E8,#FDF1F0);border-color:#BFE3B8"><div style="font-size:32px">🎓</div><div class="small" style="flex:1"><b>Lanjut les bareng Jakal</b><div class="muted">Naik level lebih cepat bareng tutor.</div></div><button class="btn btn-green btn-sm" onclick="showLanjutLes()">Chat admin</button></div>
   <h2 class="section-title">🗺️ Jalur Belajar CEFR</h2>
   <div class="lvl-tabs">${LEVELS.map(l=>`<button class="lvl-tab ${l.id===viewLevel?"on":""}" data-lv="${l.id}">${l.e} ${l.id} <small>${l.name}</small>${l.id===p.level?" ⭐":""}</button>`).join("")}</div>
   ${units.map(u=>unitHTML(u)).join("")}
