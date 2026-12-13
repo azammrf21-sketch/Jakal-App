@@ -39,10 +39,12 @@ h1,h2,h3,h4{margin:0;line-height:1.2;letter-spacing:-.01em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* ===== Logo ===== */
-.logo{display:inline-flex;flex-direction:column;justify-content:center;background:var(--red);color:#fff;border-radius:12px;padding:8px 12px;font-family:Helvetica,Arial,sans-serif;line-height:1}
+.logo{display:inline-flex;align-items:center;gap:8px;color:var(--red);font-family:Helvetica,Arial,sans-serif;line-height:1;text-align:left}
+.logo img{width:40px;height:auto;display:block;flex:none}
+.logo .lt{display:flex;flex-direction:column;justify-content:center}
 .logo b{font-size:22px;font-weight:800;letter-spacing:-.5px}
-.logo span{font-size:9.5px;margin-top:3px;letter-spacing:.2px}
-.logo.big{border-radius:22px;padding:18px 24px}.logo.big b{font-size:44px}.logo.big span{font-size:17px;margin-top:6px}
+.logo span{font-size:9.5px;margin-top:3px;letter-spacing:.2px;color:var(--muted)}
+.logo.big{flex-direction:column;gap:10px;text-align:center}.logo.big img{width:140px}.logo.big .lt{align-items:center}.logo.big b{font-size:40px}.logo.big span{font-size:15px;margin-top:5px}
 
 /* ===== Buttons (3D Duolingo style) ===== */
 .btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border-radius:16px;font-weight:800;font-size:15px;letter-spacing:.4px;text-transform:uppercase;transition:transform .08s,box-shadow .08s,filter .2s;user-select:none}
@@ -91,7 +93,7 @@ h1,h2,h3,h4{margin:0;line-height:1.2;letter-spacing:-.01em}
 #app{min-height:100vh}
 .topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:2px solid var(--line-2)}
 .topbar-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px}
-.topbar .logo{padding:6px 10px}.topbar .logo b{font-size:17px}.topbar .logo span{font-size:7.5px}
+.topbar .logo{gap:6px}.topbar .logo img{width:34px}.topbar .logo b{font-size:19px}.topbar .logo span{font-size:8px}
 .stats{margin-left:auto;display:flex;gap:6px}
 .stat{display:flex;align-items:center;gap:5px;padding:7px 10px;border-radius:12px;font-weight:800;font-size:15px}
 .stat:hover{background:var(--line-2)}
@@ -527,8 +529,7 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:150}
 <section id="auth" class="hidden">
   <div class="auth-card fadeup">
     <div class="auth-hero">
-      <div class="logo big"><b>Jakal</b><span>English Course</span></div>
-      <div class="mascot" data-m="wave"></div>
+      <div class="logo big"><img src="jaki.png" alt="Jaki, maskot Les Inggris Jakal"><div class="lt"><b>Jakal</b><span>English Course</span></div></div>
       <h1>Latihan terus, apinya jangan padam! 🔥</h1>
       <p>Aplikasi latihan khusus member Les Inggris Jakal. Lanjutkan level CEFR-mu dari kelas.</p>
     </div>
@@ -580,7 +581,7 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:150}
 <!-- ============ APP ============ -->
 <section id="app" class="hidden">
   <header class="topbar"><div class="topbar-in">
-    <div class="logo"><b>Jakal</b><span>English Course</span></div>
+    <div class="logo"><img src="jaki.png" alt="Jaki, maskot Les Inggris Jakal"><div class="lt"><b>Jakal</b><span>English Course</span></div></div>
     <div class="stats">
       <button class="stat lvl" id="tLevel" title="Level CEFR">🎓 <span>B1</span></button>
       <button class="stat flame" id="tStreak" title="Streak harian"><span class="ico flame-ico">🔥</span><span>0</span></button>
@@ -1139,7 +1140,7 @@ function showGate(isNew){
     <div class="divider">belum punya kode?</div>
     <div class="field" style="text-align:left"><label>Ceritakan kelasmu di Les Inggris Jakal</label><textarea id="gAlasan" rows="3" placeholder="Contoh: Private Berdua cabang Kaliurang, tutor Kak Dina, lulus November 2026"></textarea></div>
     <button class="btn btn-white btn-block" id="gAppeal">📨 Ajukan akses ke admin</button>`;
-  g.innerHTML=`<div class="auth-card fadeup" style="text-align:center"><div class="logo"><b>Jakal</b><span>English Course</span></div><div style="margin-top:16px">${body}</div><button class="btn btn-ghost btn-block" style="margin-top:8px;color:var(--muted)" id="gOut">Keluar dari akun</button></div>`;
+  g.innerHTML=`<div class="auth-card fadeup" style="text-align:center"><div class="logo"><img src="jaki.png" alt="Jaki, maskot Les Inggris Jakal"><div class="lt"><b>Jakal</b><span>English Course</span></div></div><div style="margin-top:16px">${body}</div><button class="btn btn-ghost btn-block" style="margin-top:8px;color:var(--muted)" id="gOut">Keluar dari akun</button></div>`;
   paintMascots(g);
   $("#gOut").onclick=logout;
   const saveProf=async()=>{ if(!needProfile||st!=="perlu_kode") return true; const w=normWA($("#gWa").value); if(w.length<10){ toast("Nomor WhatsApp belum valid"); return false; } const kj=$("#gKj").value.trim(); if(!kj){ toast("Isi pekerjaan/jurusan dulu"); return false; } Object.assign(S.profile,{wa:w,status:$("#gSt").value,kerja:kj,level:$("#gLv").value}); if(ONLINE) await sb.from("profiles").update({level:S.profile.level}).eq("id",USER.id); await saveProfile(); return true; };
@@ -1782,7 +1783,7 @@ function showInstall(manual){
   const ios=`<ol class="steps"><li><div>Buka halaman ini di <b>Safari</b> (di iOS 16.4+ bisa juga Chrome).</div></li><li><div>Ketuk tombol <span class="kbd">${shareIco} Bagikan</span> di bawah layar (iPad: kanan atas).</div></li><li><div>Gulir ke bawah, pilih <span class="kbd">➕ Tambah ke Layar Utama</span>.</div></li><li><div>Ketuk <span class="kbd">Tambah</span> di kanan atas. Ikon Jakal merah muncul di layar utama 🎉</div></li></ol>`;
   const and=`${deferredPrompt?`<button class="btn btn-green btn-block" id="instNow" style="margin:12px 0">📲 Pasang Sekarang</button><p class="small muted" style="text-align:center">atau cara manual:</p>`:""}<ol class="steps"><li><div>Buka halaman ini di <b>Chrome</b>.</div></li><li><div>Ketuk menu <span class="kbd">⋮</span> di kanan atas.</div></li><li><div>Pilih <span class="kbd">📲 Instal aplikasi</span> atau <span class="kbd">Tambahkan ke layar utama</span>.</div></li><li><div>Ketuk <span class="kbd">Instal</span>. Buka Jakal dari layar utama seperti aplikasi biasa 🎉</div></li></ol>`;
   const desk=`<ol class="steps"><li><div>Di Chrome atau Edge, klik ikon <span class="kbd">⊕ Instal</span> di ujung kanan kolom alamat.</div></li><li><div>Klik <span class="kbd">Instal</span>. Jakal terbuka di jendela sendiri.</div></li></ol>${deferredPrompt?`<button class="btn btn-green btn-block" id="instNow">📲 Pasang Sekarang</button>`:""}`;
-  modal(`<div style="text-align:center"><div class="logo" style="padding:10px 14px;border-radius:18px;box-shadow:0 8px 20px rgba(148,34,30,.3)"><b>Jakal</b><span>English Course</span></div><h3 style="margin-top:12px">Pasang Jakal di layar utama 📲</h3><p class="muted small">Buka lebih cepat, layar penuh tanpa kolom alamat, dan apimu lebih gampang dijaga setiap hari.</p></div>
+  modal(`<div style="text-align:center"><div class="logo" style="padding:10px 14px;border-radius:18px;box-shadow:none"><img src="jaki.png" alt="Jaki, maskot Les Inggris Jakal"><div class="lt"><b>Jakal</b><span>English Course</span></div></div><h3 style="margin-top:12px">Pasang Jakal di layar utama 📲</h3><p class="muted small">Buka lebih cepat, layar penuh tanpa kolom alamat, dan apimu lebih gampang dijaga setiap hari.</p></div>
   <div class="seg" id="pfSeg"><button data-p="ios" class="${pf==="ios"?"on":""}">🍎 iPhone / iPad</button><button data-p="android" class="${pf==="android"?"on":""}">🤖 Android</button><button data-p="desktop" class="${pf==="desktop"?"on":""}">💻 Laptop</button></div>
   <div id="pfBody">${pf==="ios"?ios:pf==="android"?and:desk}</div>
   <button class="btn btn-ghost btn-block" id="instLater">Nanti saja</button>`, m=>{
