@@ -13,6 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Jakal">
 <link rel="manifest" href="manifest.webmanifest">
+<script src="soal/a1.js" defer></script><script src="soal/a2.js" defer></script><script src="soal/b1.js" defer></script><script src="soal/b2.js" defer></script><script src="soal/c1.js" defer></script>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -184,6 +185,7 @@ h1,h2,h3,h4{margin:0;line-height:1.2;letter-spacing:-.01em}
 .unit-banner .gb{background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.35);color:#fff;border-radius:14px;padding:9px 11px;font-weight:800;font-size:12px;display:flex;align-items:center;gap:6px;white-space:nowrap}
 .path{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;padding:26px 0 8px}
 .node-wrap{position:relative;transition:transform .2s}
+.node-wrap.popped{z-index:30} /* pop-up harus di atas banner unit berikutnya */
 .node{width:74px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;position:relative;transition:transform .1s}
 .node.cur{background:var(--red);box-shadow:0 7px 0 var(--red-dark)}
 .node.done{background:var(--gold);box-shadow:0 7px 0 var(--gold-dark)}
@@ -1291,6 +1293,7 @@ function openNodePop(i,el){
   const unl=nodeUnlocked(i), done=!!S.done[key];
   const pop=document.createElement("div"); pop.className="pop"+(unl?"":" gray");
   pop.innerHTML = unl ? `<h4>${n.e} ${n.t}</h4><p>${u.t} · ${n.d}</p><button class="btn">${done?"Ulangi +5 XP":k==="chest"?"Buka peti 🎁":"Mulai +"+n.xp+" XP"}</button>` : `<h4>🔒 ${n.t}</h4><p>Selesaikan materi sebelumnya untuk membuka ini.</p>`;
+  $$(".node-wrap.popped").forEach(w=>w.classList.remove("popped")); el.parentElement.classList.add("popped");
   el.parentElement.appendChild(pop); sfx("pop");
   const b=$(".btn",pop); if(b) b.onclick=e=>{ e.stopPropagation(); pop.remove(); k==="chest"?openChest(key):startLesson({kind:k,unit:u,node:key,replay:done}); };
   setTimeout(()=>document.addEventListener("click",function f(){ pop.remove(); document.removeEventListener("click",f); }),10);
@@ -1323,25 +1326,46 @@ function openChest(key){
 /* ===================== LESSON ENGINE ===================== */
 let L=null;
 const allVocab=()=>UNITS.flatMap(u=>u.v);
-function opts(answer,pool,n=3){ const ds=shuffle(pool.filter(x=>x!==answer)).slice(0,n-1); return shuffle([answer,...ds]); }
+/* Bank soal: isi asli unit + bank tambahan dari soal/*.js (window.SOAL), ±500 soal per level */
+const POOL_CACHE={};
+function poolOf(u,k){
+  const b=(window.SOAL||{})[u.id], ck=u.id+":"+k+(b?":bank":""); if(POOL_CACHE[ck]) return POOL_CACHE[ck];
+  const extra=(b&&b[k])||[];
+  return POOL_CACHE[ck]=(k==="q") ? u.q.concat(extra.map(x=>[x[0],x[1],0,x[2]])) : u[k].concat(extra);
+}
+/* Urutan acak tetap per siswa, lalu digilir: soal yang sama baru muncul lagi setelah semua soal unit itu keluar */
+function seededOrder(n,seedStr){
+  let h=2166136261; for(const c of seedStr){ h^=c.charCodeAt(0); h=Math.imul(h,16777619); }
+  const rnd=()=>{ h=h+0x6D2B79F5|0; let t=Math.imul(h^h>>>15,1|h); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; };
+  const a=[...Array(n).keys()]; for(let i=n-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a;
+}
+function takeNext(u,k,n){
+  const P=poolOf(u,k); if(!P.length||!n) return [];
+  S.rot=S.rot||{}; const key=u.id+":"+k, ord=seededOrder(P.length,((USER&&USER.id)||"tamu")+"|"+key);
+  const off=(S.rot[key]||0)%P.length, out=[];
+  for(let i=0;i<n;i++) out.push(P[ord[(off+i)%P.length]]);
+  S.rot[key]=(off+n)%P.length; return shuffle(out);
+}
+function opts(answer,pool,n=3){ const ds=shuffle([...new Set(pool)].filter(x=>x!==answer)).slice(0,n-1); return shuffle([answer,...ds]); }
 function tokens(s){ return s.replace(/[.,!?]/g,"").split(/\s+/).filter(Boolean); }
 function bankFor(ans,extraSents){ const t=tokens(ans); const extra=shuffle(extraSents.flatMap(tokens).filter(w=>!t.map(x=>x.toLowerCase()).includes(w.toLowerCase()))); return shuffle([...t,...[...new Set(extra)].slice(0,Math.min(4,Math.max(2,6-t.length/2|0)))]); }
-function exVocabPic(u,v){ const pool=u.v.length>=4?u.v:allVocab(); const ch=shuffle([v,...shuffle(pool.filter(x=>x!==v)).slice(0,3)]); return {type:"pic",prompt:v[1],answer:v[0],choices:ch.map(x=>({t:x[0],em:x[2]}))}; }
-function exMeaning(u,v){ return {type:"meaning",word:v[0],answer:v[1],choices:opts(v[1],u.v.map(x=>x[1]).concat(allVocab().map(x=>x[1])),4)}; }
-function exListenWord(u,v){ return {type:"listen_word",answer:v[0],choices:opts(v[0],u.v.map(x=>x[0]),4)}; }
-function exPairs(u){ return {type:"pairs",pairs:shuffle(u.v).slice(0,5).map(v=>[v[0],v[1]])}; }
-function exBuild(u,s){ return {type:"build",prompt:s[1],answer:s[0],bank:bankFor(s[0],u.s.filter(x=>x!==s).map(x=>x[0]))}; }
-function exListenBuild(u,s){ return {type:"listen_build",answer:s[0],tr:s[1],bank:bankFor(s[0],u.s.filter(x=>x!==s).map(x=>x[0]))}; }
+function exVocabPic(u,v){ const pool=poolOf(u,"v").length>=4?poolOf(u,"v"):allVocab(); const ch=shuffle([v,...shuffle(pool.filter(x=>x!==v)).slice(0,3)]); return {type:"pic",prompt:v[1],answer:v[0],choices:ch.map(x=>({t:x[0],em:x[2]}))}; }
+function exMeaning(u,v){ return {type:"meaning",word:v[0],answer:v[1],choices:opts(v[1],poolOf(u,"v").map(x=>x[1]),4)}; }
+function exListenWord(u,v){ return {type:"listen_word",answer:v[0],choices:opts(v[0],poolOf(u,"v").map(x=>x[0]),4)}; }
+function exPairs(u,list){ return {type:"pairs",pairs:shuffle(list&&list.length>=5?list:poolOf(u,"v")).slice(0,5).map(v=>[v[0],v[1]])}; }
+function exBuild(u,s){ return {type:"build",prompt:s[1],answer:s[0],bank:bankFor(s[0],shuffle(poolOf(u,"s").filter(x=>x!==s)).slice(0,8).map(x=>x[0]))}; }
+function exListenBuild(u,s){ return {type:"listen_build",answer:s[0],tr:s[1],bank:bankFor(s[0],shuffle(poolOf(u,"s").filter(x=>x!==s)).slice(0,8).map(x=>x[0]))}; }
 function exFill(q){ return {type:"fill",sent:q[0],choices:shuffle(q[1]),answer:q[1][q[2]],expl:q[3]}; }
 function exSpeak(s){ return {type:"speak",text:s[0],tr:s[1]}; }
 function buildLesson(kind,u){
-  const V=shuffle(u.v), Sx=shuffle(u.s), Q=shuffle(u.q);
+  const need={vocab:[6,0,0],build:[1,3,3],listen:[2,3,1],grammar:[1,3,3],exam:[5,4,3]}[kind]||[0,0,0];
+  const V=takeNext(u,"v",need[0]), Sx=takeNext(u,"s",need[1]), Q=takeNext(u,"q",need[2]);
   switch(kind){
-    case "vocab": return [exVocabPic(u,V[0]),exMeaning(u,V[1]),exVocabPic(u,V[2]),exListenWord(u,V[3]),exMeaning(u,V[4]),exPairs(u),exVocabPic(u,V[5]),exListenWord(u,V[0])];
+    case "vocab": return [exVocabPic(u,V[0]),exMeaning(u,V[1]),exVocabPic(u,V[2]),exListenWord(u,V[3]),exMeaning(u,V[4]),exPairs(u,V),exVocabPic(u,V[5]),exListenWord(u,V[0])];
     case "build": return [exBuild(u,Sx[0]),exFill(Q[0]),exBuild(u,Sx[1]),exFill(Q[1]),exBuild(u,Sx[2]),exFill(Q[2]),exMeaning(u,V[0])];
     case "listen": return [exListenWord(u,V[0]),exListenBuild(u,Sx[0]),exListenWord(u,V[1]),exListenBuild(u,Sx[1]),exListenBuild(u,Sx[2]),exFill(Q[0])];
-    case "grammar": return [exFill(Q[0]),exListenBuild(u,Sx[0]),exFill(Q[1]),exBuild(u,Sx[1]),exListenWord(u,V[2]),exFill(Q[2]),exListenBuild(u,Sx[2])];
-    case "exam": return shuffle([exPairs(u),exBuild(u,Sx[0]),exBuild(u,Sx[1]),exFill(Q[0]),exFill(Q[1]),exFill(Q[2]),exListenBuild(u,Sx[2]),exMeaning(u,V[0]),exVocabPic(u,V[1]),exListenWord(u,V[2]),exListenBuild(u,Sx[3]||Sx[0])]);
+    case "grammar": return [exFill(Q[0]),exListenBuild(u,Sx[0]),exFill(Q[1]),exBuild(u,Sx[1]),exListenWord(u,V[0]),exFill(Q[2]),exListenBuild(u,Sx[2])];
+    case "exam": return shuffle([exPairs(u,V),exBuild(u,Sx[0]),exBuild(u,Sx[1]),exFill(Q[0]),exFill(Q[1]),exFill(Q[2]),exListenBuild(u,Sx[2]),exMeaning(u,V[0]),exVocabPic(u,V[1]),exListenWord(u,V[2]),exListenBuild(u,Sx[3]||Sx[0])]);
   }
   return [];
 }
@@ -1528,7 +1552,7 @@ function renderPractice(sub){
   </div>`;
   $("#tReview").onclick=()=>{ if(!S.mistakes.length) return toast("Belum ada kesalahan untuk diulas 🎉"); startLesson({kind:"review",items:shuffle(S.mistakes).slice(0,8),title:"Ulasan Kesalahan",xp:10}); };
   $("#tToefl").onclick=()=>startLesson({kind:"toefl",items:shuffle(TOEFL).map(exFill),title:"TOEFL Structure Warm-up",xp:20});
-  $("#tRandom").onclick=()=>{ const us=UNITS.filter(u=>u.lv===S.profile.level); const items=shuffle(us.flatMap(u=>[exFill(pick(u.q)),exBuild(u,pick(u.s)),exMeaning(u,pick(u.v))])).slice(0,8); startLesson({kind:"random",items,title:"Latihan Acak "+S.profile.level,xp:10}); };
+  $("#tRandom").onclick=()=>{ const us=UNITS.filter(u=>u.lv===S.profile.level); const items=shuffle(us.flatMap(u=>[exFill(pick(poolOf(u,"q"))),exBuild(u,pick(poolOf(u,"s"))),exMeaning(u,pick(poolOf(u,"v")))])).slice(0,8); startLesson({kind:"random",items,title:"Latihan Acak "+S.profile.level,xp:10}); };
 }
 /* --- Zona Kata --- */
 const SRS=[0,1,3,7,14,30];
