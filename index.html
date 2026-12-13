@@ -857,8 +857,25 @@ function sfx(type){
 let VOICE=null;
 function loadVoices(){ const vs=speechSynthesis.getVoices(); const acc=(S&&S.settings&&S.settings.accent)||"en-US"; VOICE = vs.find(v=>v.lang===acc && /Samantha|Google US English|Google UK English Female|Aria|Jenny|Zira|Serena|Kate|Martha|Karen|Moira|Female/i.test(v.name)) || vs.find(v=>v.lang===acc && /Google|Natural/i.test(v.name)) || vs.find(v=>v.lang===acc) || vs.find(v=>v.lang&&v.lang.startsWith("en")) || null; }
 if("speechSynthesis" in window){ speechSynthesis.onvoiceschanged=loadVoices; }
-let CUR_AUDIO=null; const TTS_CACHE={};
-function stopSpeech(){ sayQueue.id=(sayQueue.id||0)+1; try{ speechSynthesis.cancel(); }catch(e){} if(CUR_AUDIO){ try{ CUR_AUDIO.pause(); }catch(e){} CUR_AUDIO=null; } }
+let CUR_AUDIO=null; const TTS_CACHE={}; let SAY_GEN=0, PLAY_TOKEN=0;
+/* Satu elemen audio dipakai ulang untuk semua suara. iPhone hanya mengizinkan audio diputar
+   tanpa sentuhan kalau elemennya sudah "dibuka" sekali lewat sentuhan pengguna. */
+const PLAYER=new Audio(); PLAYER.preload="auto"; try{ PLAYER.preservesPitch=true; }catch(e){}
+const SILENT_WAV=(()=>{ const n=800, b=new Uint8Array(44+n), v=new DataView(b.buffer), w=(o,s)=>[...s].forEach((c,i)=>b[o+i]=c.charCodeAt(0));
+  w(0,"RIFF"); v.setUint32(4,36+n,true); w(8,"WAVEfmt "); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,8000,true); v.setUint32(28,8000,true); v.setUint16(32,1,true); v.setUint16(34,8,true); w(36,"data"); v.setUint32(40,n,true); b.fill(128,44);
+  return "data:audio/wav;base64,"+btoa(String.fromCharCode(...b)); })();
+let AUDIO_UNLOCKED=false;
+const UNLOCK_EVENTS=["touchend","click"];
+function markUnlocked(){ if(AUDIO_UNLOCKED) return; AUDIO_UNLOCKED=true; UNLOCK_EVENTS.forEach(t=>document.removeEventListener(t,unlockAudio,true)); }
+function unlockAudio(){
+  if(AUDIO_UNLOCKED||CUR_AUDIO) return; // jangan ganggu suara yang sedang diputar
+  const my=++PLAY_TOKEN; PLAYER.onended=PLAYER.onpause=PLAYER.onerror=null; PLAYER.src=SILENT_WAV;
+  PLAYER.play().then(()=>{ if(my===PLAY_TOKEN) markUnlocked(); }).catch(()=>{});
+  try{ if("speechSynthesis" in window && !speechSynthesis.speaking){ const u=new SpeechSynthesisUtterance(" "); u.volume=0; speechSynthesis.speak(u); } }catch(e){}
+}
+UNLOCK_EVENTS.forEach(t=>document.addEventListener(t,unlockAudio,true));
+function stopAudio(){ SAY_GEN++; try{ speechSynthesis.cancel(); }catch(e){} if(CUR_AUDIO){ try{ CUR_AUDIO.pause(); }catch(e){} CUR_AUDIO=null; } }
+function stopSpeech(){ sayQueue.id=(sayQueue.id||0)+1; stopAudio(); }
 let AUDIO_IDX=null;
 async function recordedUrl(text){
   if(AUDIO_IDX===null){ AUDIO_IDX=false; try{ const r=await fetch(`${CONFIG.AUDIO_PATH}/index.json`,{cache:"force-cache"}); if(r.ok) AUDIO_IDX=new Set((await r.json()).files); }catch(e){} }
@@ -866,22 +883,31 @@ async function recordedUrl(text){
   const k=(await sha(text)).slice(0,12); return AUDIO_IDX.has(k)?`${CONFIG.AUDIO_PATH}/${k}.mp3`:null;
 }
 async function ttsUrl(text,voice){ return `${CONFIG.SUPABASE_URL}/storage/v1/object/public/tts/${voice}/${await sha(CONFIG.TTS_MODEL+"|"+text)}.mp3`; }
-function playUrl(url,slow){ return new Promise((res,rej)=>{ const a=new Audio(); CUR_AUDIO=a; let done=false;
-  a.oncanplay=()=>{ if(done) return; done=true; a.playbackRate=slow?.75:1; try{ a.preservesPitch=true; }catch(e){} a.play().then(()=>res(a)).catch(e=>{ if(CUR_AUDIO===a) CUR_AUDIO=null; rej(e); }); };
-  a.onerror=()=>{ if(!done){ done=true; if(CUR_AUDIO===a) CUR_AUDIO=null; rej(new Error("404")); } }; a.src=url; }); }
+/* Langsung panggil play() (bukan menunggu canplay: iPhone sering tidak memuat audio sebelum play),
+   dan batasi waktu tunggu supaya selalu jatuh ke suara cadangan kalau gagal. */
+function playUrl(url,slow){ return new Promise((res,rej)=>{ const a=PLAYER, my=++PLAY_TOKEN; CUR_AUDIO=a; let done=false;
+  const fin=(ok,e)=>{ if(done) return; done=true; clearTimeout(tm);
+    if(ok){ markUnlocked(); res(a); } else { if(my===PLAY_TOKEN){ a.onerror=null; if(CUR_AUDIO===a) CUR_AUDIO=null; } rej(e||new Error("audio")); } };
+  const tm=setTimeout(()=>{ if(my===PLAY_TOKEN){ try{ a.pause(); }catch(e){} } fin(false,new Error("timeout")); },8000);
+  a.onended=a.onpause=null; a.onerror=()=>fin(false,new Error("404"));
+  a.src=url; a.defaultPlaybackRate=a.playbackRate=slow?.75:1;
+  a.play().then(()=>fin(true)).catch(e=>fin(false,e)); }); }
 const ttsVoice=()=>(S&&S.settings&&S.settings.accent==="en-GB")?"uk":"us";
-async function say(text,slow=false){
-  stopSpeech(); text=String(text||"").trim(); if(!text) return;
-  const rec=await recordedUrl(text); if(rec){ try{ await playUrl(rec,slow); return; }catch(e){} }
+async function say(text,slow=false,inQueue=false){
+  if(inQueue) stopAudio(); else stopSpeech();
+  const gen=SAY_GEN, live=()=>gen===SAY_GEN; // berhenti kalau sudah ada suara lain yang diminta
+  text=String(text||"").trim(); if(!text) return;
+  const rec=await recordedUrl(text); if(!live()) return;
+  if(rec){ try{ await playUrl(rec,slow); return; }catch(e){ if(!live()) return; } }
   if(ONLINE&&CONFIG.TTS_ELEVENLABS&&text.length<=2500){
     const voice=ttsVoice(), key=voice+"|"+text;
-    try{ const url=TTS_CACHE[key]||await ttsUrl(text,voice); await playUrl(url,slow); TTS_CACHE[key]=url; return; }catch(e){}
-    if(CONFIG.TTS_GENERATE){ try{ const {data,error}=await sb.functions.invoke("tts",{body:{text,voice}}); if(error||!data||!data.url) throw (error||new Error("tts")); TTS_CACHE[key]=data.url; await playUrl(data.url,slow); return; }catch(e){ console.warn("TTS ElevenLabs gagal, pakai suara browser",e); } }
+    try{ const url=TTS_CACHE[key]||await ttsUrl(text,voice); if(!live()) return; await playUrl(url,slow); TTS_CACHE[key]=url; return; }catch(e){ if(!live()) return; }
+    if(CONFIG.TTS_GENERATE){ try{ const {data,error}=await sb.functions.invoke("tts",{body:{text,voice}}); if(!live()) return; if(error||!data||!data.url) throw (error||new Error("tts")); TTS_CACHE[key]=data.url; await playUrl(data.url,slow); return; }catch(e){ if(!live()) return; console.warn("TTS ElevenLabs gagal, pakai suara browser",e); } }
   }
   browserSay(text,slow);
 }
 /* putar beberapa kalimat berurutan (dipakai untuk paragraf cerita) */
-async function sayQueue(list){ stopSpeech(); const id=(sayQueue.id=(sayQueue.id||0)+1); for(const t of list){ if(sayQueue.id!==id) return; await new Promise(res=>{ say(t).then(()=>{ const a=CUR_AUDIO; if(a){ a.onended=res; a.onpause=res; } else { const iv=setInterval(()=>{ if(!speechSynthesis.speaking){ clearInterval(iv); res(); } },250); } }); }); } }
+async function sayQueue(list){ stopSpeech(); const id=(sayQueue.id=(sayQueue.id||0)+1); for(const t of list){ if(sayQueue.id!==id) return; await new Promise(res=>{ say(t,false,true).then(()=>{ const a=CUR_AUDIO; if(a){ a.onended=res; a.onpause=res; } else { const iv=setInterval(()=>{ if(!speechSynthesis.speaking){ clearInterval(iv); res(); } },250); } }); }); } }
 function browserSay(text,slow){
   if(!("speechSynthesis" in window)){ toast("Browser belum mendukung audio 🔇"); return; }
   speechSynthesis.cancel(); loadVoices();
