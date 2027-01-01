@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tryout IELTS Reading Test 1 | Les Inggris Jakal</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#94221E;--red-dark:#741814;--red-50:#FDF1F0;--red-100:#F9DCDA;--ink:#1F2328;--muted:#5F6670;--line:#E4E4E4;--soft:#FAFAFA;
+--green:#2E7F27;--green-50:#EAF7E6;--gold:#C98100;--gold-50:#FFF6E3;--mark:#FFE58A;--font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:var(--font);color:var(--ink);background:#fff;font-size:16px;line-height:1.55}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+h1,h2,h3{margin:0;line-height:1.25;letter-spacing:-.01em}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #2D7FF9;outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:14px;font-weight:800;font-size:15px;background:#fff;border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 3px 0 var(--red-dark)}
+.btn.sm{padding:7px 13px;font-size:14px;border-radius:11px}
+
+/* halaman pembuka dan hasil */
+.page{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+.page h1{font-size:clamp(25px,5vw,34px);color:var(--red)}
+.page .lead{color:var(--muted);margin:8px 0 20px}
+.device{display:flex;gap:14px;background:var(--gold-50);border:2px solid #F6DDA0;border-radius:18px;padding:16px;margin-bottom:22px}
+.device .ic{font-size:34px;line-height:1.1}
+.device p{margin:4px 0 0;font-size:15px}
+.facts{width:100%;border-collapse:collapse;margin:0 0 20px}
+.facts td{padding:10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.facts td:first-child{font-weight:700;width:38%;padding-right:12px}
+.page h2{font-size:19px;margin:26px 0 8px}
+.page ul{margin:0 0 22px;padding-left:20px}.page li{margin:5px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.score{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0}
+.score>div{flex:1 1 200px;border-radius:18px;padding:18px;background:var(--red-50)}
+.score>div.main{background:var(--red);color:#fff}
+.score b{display:block;font-size:40px;line-height:1.1;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--muted)}
+.types{width:100%;border-collapse:collapse}
+.types td{padding:9px 0;border-bottom:1px solid var(--line)}
+.types td:last-child{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* layar tes */
+#test{height:100vh;height:100dvh;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line);flex:none}
+.parts{display:flex;gap:6px}
+.parts button{padding:7px 12px;border-radius:10px;font-weight:700;font-size:14px;color:var(--muted);white-space:nowrap}
+.parts button.on{background:var(--red);color:#fff}
+.timer{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums;padding:6px 10px;border-radius:10px;background:#F2F2F2;white-space:nowrap}
+.timer[hidden]+#finish{margin-left:auto}
+.timer.low{background:var(--red-50);color:var(--red)}
+.views{display:none}
+.split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pane{overflow-y:auto;padding:22px clamp(16px,2.4vw,34px) 40px;overscroll-behavior:contain}
+#passage{border-right:2px solid var(--line);background:var(--soft)}
+#passage h2{font-size:21px;margin:2px 0 4px}
+#passage p{margin:0 0 16px;line-height:1.75;max-width:68ch}
+#passage .lab{font-weight:800;color:var(--red);margin-right:8px}
+.instr{font-size:14px;color:var(--muted);margin:0 0 16px!important}
+mark{background:var(--mark);border-radius:3px;color:inherit}
+.grp{margin-bottom:34px}
+.grp h3{font-size:17px;color:var(--red);margin-bottom:6px}
+.grp>p{margin:0 0 12px}
+.opts{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 14px;background:var(--soft);font-size:15px}
+.opts div{display:flex;gap:10px;padding:3px 0}.opts b{min-width:24px}
+.q{padding:12px 0;border-top:1px solid var(--line);scroll-margin-top:10px}
+.qt{display:flex;gap:10px;align-items:flex-start}
+.qn{flex:none;min-width:30px;height:28px;padding:0 6px;border-radius:8px;background:#EFEFEF;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.qx{flex:1;min-width:0}
+.q select{padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:#fff;font-size:16px;font-weight:700;margin-left:auto;flex:none}
+.choices{display:flex;flex-direction:column;gap:6px;margin:10px 0 0 40px}
+.choices.tf{flex-direction:row;flex-wrap:wrap}
+.choices label{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:2px solid var(--line);border-radius:12px;cursor:pointer;font-size:15px}
+.choices input{accent-color:var(--red);width:17px;height:17px;margin:3px 0 0;flex:none}
+.choices label:has(input:checked){border-color:var(--red);background:var(--red-50)}
+.choices label.right{border-color:var(--green);background:var(--green-50)}
+.exp{margin:10px 0 0 40px;padding:10px 14px;border-radius:12px;background:var(--red-50);font-size:14.5px}
+.exp.ok{background:var(--green-50)}
+.exp p{margin:4px 0 0}
+.exp button{font-weight:800;color:var(--red);padding:6px 0 0;text-decoration:underline}
+.foot{flex:none;display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px))}
+.nav{flex:1;min-width:0;display:flex;gap:4px;overflow-x:auto;padding:3px}
+.nav button{flex:none;min-width:30px;height:32px;border-radius:8px;border:1px solid var(--line);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.nav button.a{background:var(--ink);color:#fff;border-color:var(--ink)}
+.nav button.ok{background:var(--green);color:#fff;border-color:var(--green)}
+.nav button.no{background:var(--red);color:#fff;border-color:var(--red)}
+dialog{border:0;border-radius:20px;padding:22px;max-width:400px;width:calc(100% - 36px)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog p{margin:8px 0 18px}
+@media (max-width:739px){
+  .bar{gap:5px;padding:8px}
+  .parts{gap:0}
+  .parts button{padding:7px 8px;font-size:13px}
+  .timer{padding:6px 7px;font-size:13px}
+  .bar .btn.sm{padding:7px 9px;font-size:13px}
+  .views{display:flex;flex:none;border-bottom:1px solid var(--line)}
+  .views button{flex:1;padding:10px;font-weight:800;color:var(--muted);border-bottom:3px solid transparent}
+  .views button.on{color:var(--red);border-color:var(--red)}
+  .split{grid-template-columns:minmax(0,1fr)}
+  #passage{border-right:0}
+  .split[data-v="t"] #questions,.split[data-v="q"] #passage{display:none}
+  .choices,.exp{margin-left:0}
+}
+@media (prefers-reduced-motion:no-preference){.btn{transition:transform .08s}}
+</style>
+</head>
+<body>
+<main id="intro" class="page"></main>
+<main id="result" class="page" hidden></main>
+<section id="test" hidden>
+  <div class="bar"><div class="parts" id="parts"></div><div class="timer" id="timer" aria-label="Sisa waktu"></div><button class="btn red sm" id="finish"></button></div>
+  <div class="views"><button data-v="t">📖 Teks</button><button data-v="q">✏️ Soal</button></div>
+  <div class="split" id="split"><article class="pane" id="passage" lang="en" tabindex="0" aria-label="Teks bacaan"></article><div class="pane" id="questions" lang="en" aria-label="Soal"></div></div>
+  <div class="foot"><div class="nav" id="nav" aria-label="Nomor soal"></div></div>
+</section>
+<dialog id="dlg"><h2 id="dT" style="font-size:20px"></h2><p id="dP"></p><div class="row"><button class="btn red" id="dY"></button><button class="btn" id="dN"></button></div></dialog>
+
+<script>
+/* ===================== ISI TES =====================
+   Teks ditulis ulang untuk Les Inggris Jakal berdasarkan topik dan tipe soal modul IELTS Reading Stage 1 Package 2.
+   Soal: n nomor, q pertanyaan, a kunci, x pembahasan, ev kutipan bukti (harus sama persis dengan teks). */
+const PARTS=[
+{title:"The Lost Giants of Australia",range:"1–13",paras:[
+["A","Almost nothing about Australia's wildlife is ordinary. Separated from other landmasses for tens of millions of years, the continent became a workshop of evolution in its own right, and the great majority of its mammals and reptiles are found nowhere else. The same was true during the Pleistocene, the epoch that began about 2.6 million years ago and ended roughly 11,700 years ago. Large animals were then common on every habitable continent. Yet while Europe had its mammoths and the Americas had their ground sloths, Australia possessed a cast entirely its own: marsupials as heavy as a family car, flightless birds taller than a person, and tortoise-like reptiles with horns on their heads."],
+["B","The heaviest of these creatures was Diprotodon, a plant-eater that weighed well over two tonnes and holds the title of the largest marsupial ever known. At first glance it would have reminded a modern visitor of a rhinoceros without a horn, but its closest living relatives are wombats and koalas. Chemical traces preserved in one animal's teeth suggest that it travelled long distances each year, moving back and forth with the seasons in search of food. Regular migration of this kind is familiar from the zebra and wildebeest of Africa, but it is not practised by any marsupial alive today."],
+["C","Such enormous herbivores did not live in peace. Thylacoleo, often called the marsupial lion, was not related to lions at all, and it weighed less than half as much as a large one. Nevertheless, studies of its skull indicate that its bite was about as powerful as that of a modern lion, and it carried a hooked claw on each thumb. An even stranger hunter was Megalania, a gigantic relative of the Komodo dragon and the largest land lizard known to science. Just how large is difficult to say. Because only scattered bones have been found, estimates of its length range from about four and a half metres to seven."],
+["D","By around 40,000 years ago nearly all of these animals had vanished, and researchers still cannot agree on the reason. Some hold human beings responsible. People had reached Australia by at least 50,000 years ago, and hunting, even at a low level, could have been disastrous for animals that bred slowly. The use of fire to manage the land may also have altered the plants on which the giants fed. Others point to the climate, which was becoming drier and less predictable. What makes the question so hard to settle is that humans and giant animals appear to have shared the continent for thousands of years, so there was no sudden collapse that might identify a single culprit."],
+["E","If the influence of people on the animals is uncertain, the influence of the animals on people is an equally intriguing subject. The traditional stories of Aboriginal Australians, passed from one generation to the next over an immense period, include a number of monstrous beings that live in rivers, swamps and deserts. Some writers have noticed that certain of these beings resemble extinct species, and have proposed that the tales preserve memories of real encounters. Others suggest that they were inspired by the discovery of huge bones. Neither idea can be proved, but it is worth remembering that the actual animals were at least as strange as anything in the stories."],
+["F","It is tempting to treat the lost giants as mere curiosities, yet their disappearance has a practical meaning. Size and strength, it turns out, offered no protection when the environment changed faster than the animals could adapt. Large species need more space and food, and they usually produce few young, which means that their populations recover slowly from any loss. Exactly the same is true of elephants, rhinoceroses and whales. Australia has already lost more mammal species in the last two centuries than any other continent, and anyone who wishes to protect those that remain would do well to study the ones that did not survive."]],
+groups:[
+{type:"Matching Headings",h:"Questions 1–6",p:"The passage has six paragraphs, A–F. Choose the correct heading for each paragraph from the list below. There are more headings than paragraphs.",
+ opts:[["i","Two contrasting meat-eaters"],["ii","How ancient bones are dated"],["iii","A lesson for modern conservation"],["iv","A continent with its own collection of giants"],["v","The arrival of farming"],["vi","A possible link between legend and reality"],["vii","An unequalled marsupial"],["viii","A disappearance without an agreed explanation"],["ix","Why giant birds lost the ability to fly"]],
+ qs:[
+ {n:1,q:"Paragraph A",a:"iv",ev:"Australia possessed a cast entirely its own",x:"Ide utama paragraf A: hewan raksasa ada di semua benua, tetapi Australia punya kumpulan sendiri yang berbeda. Burung raksasa (ix) hanya disebut sebagai contoh."},
+ {n:2,q:"Paragraph B",a:"vii",ev:"holds the title of the largest marsupial ever known",x:"Seluruh paragraf membahas Diprotodon, marsupial terbesar. “Unequalled” berarti tidak ada tandingannya."},
+ {n:3,q:"Paragraph C",a:"i",ev:"An even stranger hunter was Megalania",x:"Paragraf ini membahas dua pemangsa yang sangat berbeda: Thylacoleo (marsupial) dan Megalania (kadal)."},
+ {n:4,q:"Paragraph D",a:"viii",ev:"researchers still cannot agree on the reason",x:"Kalimat pertama adalah topic sentence: hewan-hewan itu punah dan peneliti belum sepakat soal penyebabnya."},
+ {n:5,q:"Paragraph E",a:"vi",ev:"have proposed that the tales preserve memories of real encounters",x:"Paragraf ini membahas kemungkinan hubungan antara cerita tradisional (legend) dan hewan yang benar-benar ada (reality)."},
+ {n:6,q:"Paragraph F",a:"iii",ev:"anyone who wishes to protect those that remain would do well to study the ones that did not survive",x:"Kesimpulan di kalimat terakhir adalah ide utamanya: kepunahan dulu jadi pelajaran untuk melindungi hewan sekarang."}]},
+{type:"True / False / Not Given",h:"Questions 7–13",p:"Do the following statements agree with the information given in the passage? Choose TRUE if the statement agrees with the information, FALSE if it contradicts the information, or NOT GIVEN if there is no information on this.",
+ tf:["TRUE","FALSE","NOT GIVEN"],qs:[
+ {n:7,q:"Most of Australia's mammals can also be found on other continents.",a:"FALSE",ev:"the great majority of its mammals and reptiles are found nowhere else",x:"Teks menyatakan kebalikannya: sebagian besar tidak ditemukan di tempat lain."},
+ {n:8,q:"Diprotodon made journeys at particular times of the year.",a:"TRUE",ev:"moving back and forth with the seasons in search of food",x:"“With the seasons” sama maknanya dengan “at particular times of the year”."},
+ {n:9,q:"Female Diprotodon led the herds when they travelled.",a:"NOT GIVEN",x:"Teks menyebut Diprotodon bermigrasi, tetapi tidak menyebut siapa yang memimpin."},
+ {n:10,q:"Thylacoleo was heavier than a large modern lion.",a:"FALSE",ev:"it weighed less than half as much as a large one",x:"Beratnya kurang dari setengah singa besar. Yang setara dengan singa adalah kekuatan gigitannya."},
+ {n:11,q:"Scientists have not yet found a complete skeleton of Megalania.",a:"TRUE",ev:"only scattered bones have been found",x:"Yang ditemukan hanya tulang-tulang terpisah, jadi kerangka utuh belum ada."},
+ {n:12,q:"Humans and giant animals were present in Australia during the same period.",a:"TRUE",ev:"humans and giant animals appear to have shared the continent for thousands of years",x:"“Shared the continent” berarti hidup di benua yang sama pada waktu yang sama."},
+ {n:13,q:"Aboriginal stories about monsters are older than those of any other culture.",a:"NOT GIVEN",x:"Teks hanya menyebut cerita itu diwariskan dalam waktu yang sangat lama, tanpa membandingkan dengan budaya lain."}]}]},
+
+{title:"Reading Passage 2",range:"14–26",paras:[
+["A","Dogs have lived beside human beings for at least 15,000 years, and for nearly all of that time people cared little about what they looked like. A good dog was one that could guard a house, control sheep or follow a scent, and animals were mated with those tasks in mind. The change came in the nineteenth century. Britain held its first organised dog show in 1859, and the Kennel Club was founded in 1873. Written standards soon described the ideal shape, coat and colour of each breed, and dogs that had once been judged by their work were increasingly judged by their appearance."],
+["B","The results are not always kind to the dog. An animal has no idea whether its face is fashionable, but it must live with the consequences. Breeds with very flat faces often struggle to breathe, and most bulldog puppies are now delivered by surgery because their heads are too large for a natural birth. When a feature is admired, breeders tend to exaggerate it, and the features that win prizes may be the very ones that cause suffering."],
+["C","A second problem is less visible. In many breeds a puppy can be registered only if both of its parents are already on the register, so that no new genes enter the population. Related animals are inevitably mated with one another, and the chance that a puppy will receive the same faulty gene from both sides increases. Deafness, blindness, heart disease and badly formed hips are all more frequent in certain pedigree lines. Geneticists argue that the surest remedy would be to allow occasional matings with dogs from outside the breed, a suggestion that some clubs regard as an attack on tradition. Responsible breeders, for their part, insist that they are not the problem. They maintain that no dog should be used for breeding until it has been tested for inherited disease, and many pay for such tests themselves."],
+["D","No such care is found in the so-called puppy mill, where dogs are produced in large numbers as cheaply as possible. The animals are typically kept in small wire cages with little exercise, poor food and hardly any medical attention. Females are made to produce litters as often as nature permits, and once they can no longer do so they are abandoned or killed. The puppies are taken from their mothers too early and sent to dealers, sometimes over hundreds of miles, in crowded vehicles without enough water or air. Customers who meet a clean puppy in a shop or through an online advertisement rarely suspect how its life began."],
+["E","The trade also crosses borders. In 2014 the British charity Dogs Trust published the results of an undercover investigation into puppies brought to the United Kingdom from Hungary and Lithuania. It found that dealers were taking advantage of the Pet Travel Scheme, which had been created so that families could take their own animals on holiday, and were using it to import puppies for sale. Some vets had supplied false documents that made the puppies appear older than they were. Veterinary organisations added a warning of their own: dogs that have not been properly treated could introduce a dangerous tapeworm that is found in parts of Europe but not in Britain."],
+["F","None of this would happen without customers. For some buyers an expensive breed is a novelty or a sign of status, and few of them realise that the price is no guarantee of health. The fashion is now worldwide. In India, where the number of pet dogs rose sharply in the early years of this century, there has been a growing demand for Siberian huskies and Saint Bernards. These dogs were developed for snow, and in small, hot and humid city apartments they quickly become ill. Owners who cannot cope sometimes leave them by the roadside."],
+["G","Governments have begun to respond. Since 2020, for instance, shops and dealers in England have been forbidden to sell puppies under six months old, so that buyers must go directly to a breeder or a rescue centre. Welfare charities welcomed the measure but remain cautious. In their view, a law achieves little if vehicles arriving at the ports are seldom inspected and the penalties are too small to trouble a profitable business. Meanwhile, shelters are full of healthy dogs of no particular breed. The most effective reform may therefore be the simplest one: a buyer who asks where a puppy came from, and who is ready to walk away if the answer is not convincing."]],
+groups:[
+{type:"Matching Sentence Endings",h:"Questions 14–18",p:"Complete each sentence with the correct ending, A–H, from the box below.",
+ opts:[["A","because harmful genes are more likely to be passed on by both parents."],["B","that a scheme intended for family pets was being misused."],["C","because purebred dogs cost more to feed."],["D","are unsuitable homes for breeds from cold regions."],["E","because attractive features may be exaggerated until they damage health."],["F","are generally kept in poor conditions."],["G","that most of the puppies had been stolen from their owners."],["H","are inspected regularly by welfare charities."]],
+ qs:[
+ {n:14,q:"Breeding dogs for their appearance can be harmful …",a:"E",ev:"the features that win prizes may be the very ones that cause suffering",x:"Paragraf B: ciri yang dikagumi dilebih-lebihkan sampai membuat anjingnya menderita."},
+ {n:15,q:"Mating related dogs is a cause for concern …",a:"A",ev:"the chance that a puppy will receive the same faulty gene from both sides increases",x:"“Faulty gene from both sides” diparafrasekan jadi “harmful genes … by both parents”."},
+ {n:16,q:"The dogs in a puppy mill …",a:"F",ev:"typically kept in small wire cages with little exercise, poor food and hardly any medical attention",x:"Paragraf D menggambarkan kondisi yang buruk. Tidak ada informasi soal inspeksi rutin (H)."},
+ {n:17,q:"The investigation by Dogs Trust showed …",a:"B",ev:"dealers were taking advantage of the Pet Travel Scheme",x:"Skema untuk keluarga yang liburan bersama hewannya malah dipakai untuk mengimpor anak anjing dagangan."},
+ {n:18,q:"Small apartments in hot Indian cities …",a:"D",ev:"These dogs were developed for snow, and in small, hot and humid city apartments they quickly become ill",x:"Husky dan Saint Bernard berasal dari daerah dingin, jadi apartemen panas tidak cocok untuk mereka."}]},
+{type:"Matching Features",h:"Questions 19–22",p:"Look at the following statements and the list of groups below. Match each statement to the correct group, A–D.",
+ opts:[["A","Geneticists"],["B","Responsible breeders"],["C","Veterinary organisations"],["D","Welfare charities"]],
+ qs:[
+ {n:19,q:"Imported dogs could bring in a parasite that the country does not have.",a:"C",ev:"could introduce a dangerous tapeworm that is found in parts of Europe but not in Britain",x:"“Tapeworm” (cacing pita) adalah “parasite”. Peringatan ini datang dari organisasi dokter hewan."},
+ {n:20,q:"Animals should be checked for disease before they are allowed to have puppies.",a:"B",ev:"no dog should be used for breeding until it has been tested for inherited disease",x:"Paragraf C: ini pendapat “responsible breeders”."},
+ {n:21,q:"New rules are not enough if they are weakly enforced.",a:"D",ev:"a law achieves little if vehicles arriving at the ports are seldom inspected",x:"“In their view” merujuk ke “welfare charities” di kalimat sebelumnya."},
+ {n:22,q:"Breeds would benefit if other types of dog were introduced into the family line.",a:"A",ev:"allow occasional matings with dogs from outside the breed",x:"Paragraf C: ahli genetika menyarankan perkawinan dengan anjing dari luar ras tersebut."}]},
+{type:"Multiple Choice",h:"Questions 23–26",p:"Choose the correct letter, A, B, C or D.",mc:true,qs:[
+ {n:23,q:"According to the writer, before the nineteenth century dogs were mainly valued for",o:["their usefulness.","their friendliness.","their rarity.","their beauty."],a:"A",ev:"A good dog was one that could guard a house, control sheep or follow a scent",x:"Menjaga rumah, menggembala, dan melacak bau adalah kegunaan (usefulness)."},
+ {n:24,q:"What does the writer say about female dogs in puppy mills?",o:["They receive better food than the puppies.","They are sold to dealers together with their young.","They are kept only while they can produce puppies.","They are usually returned to shelters."],a:"C",ev:"once they can no longer do so they are abandoned or killed",x:"Begitu tidak bisa beranak lagi, induknya dibuang atau dibunuh. Yang dikirim ke dealer hanya anak-anaknya."},
+ {n:25,q:"What does the writer suggest about people who buy expensive breeds?",o:["They know more about dogs than other owners.","They often wrongly assume that a high price means a healthy dog.","They prefer to buy directly from breeders.","They are mostly interested in dog shows."],a:"B",ev:"few of them realise that the price is no guarantee of health",x:"“Few of them realise” berarti sebagian besar tidak sadar bahwa harga mahal bukan jaminan sehat."},
+ {n:26,q:"Which is the best title for the passage?",o:["How dogs became our companions","A buyer's guide to pedigree breeds","Why animal shelters are overcrowded","The hidden cost of the perfect puppy"],a:"D",x:"Judul harus mencakup seluruh teks: standar penampilan, penyakit, puppy mill, penyelundupan, dan pembeli. A hanya menyentuh paragraf A, C hanya satu kalimat di paragraf G, dan teks ini bukan panduan membeli."}]}]},
+
+{title:"Lessons from the Titanic",range:"27–40",paras:[
+["A","Looking back from an age of satellites and radar, we tend to imagine that crossing the ocean at the beginning of the twentieth century was a dangerous adventure. The people of the time saw matters differently. Passenger liners had carried millions of travellers across the North Atlantic, serious losses had become rare, and each new ship was larger and better equipped than the last. When the Titanic was completed in 1912, those who built her, those who sailed her and those who bought tickets shared the conviction that she was among the safest vessels ever launched."],
+["B","There seemed to be good grounds for this confidence. The ship was 269 metres long, and the lower part of her hull was divided by steel walls into sixteen compartments whose doors could be closed in an emergency. She was designed to stay afloat even if any two of these compartments were flooded, which was thought to cover the worst accident that could reasonably be expected. It did not occur to the designers that an iceberg might open the hull along a greater part of its length. Late on the night of 14 April 1912, four days after the ship had left Southampton on her first voyage, that is what happened, and in less than three hours she was gone. About 1,500 people died."],
+["C","The danger had been announced well in advance. In the course of that day the Titanic's wireless operators received at least six messages from other ships reporting ice. Had the positions been marked together on one chart, the officers would have seen a great field of ice lying across their route. But not every message reached the bridge, and nobody was responsible for combining them. Wireless was still a novelty at sea, and the shipping industry had not agreed on any procedure for dealing with the information it provided. The operators themselves were employed not by the shipping line but by the Marconi company, and much of their time was devoted to sending private telegrams for passengers. They were still at this work on the night of the collision."],
+["D","Why, then, was the ship moving at about 22 knots, close to her highest speed? Captain Edward Smith knew that ice was to be expected in April, even if he did not know precisely where it lay. It is easy to accuse him of recklessness, but the charge is not quite fair. The custom among captains on the North Atlantic was to maintain speed in clear weather and to rely on the lookouts to see any obstacle in time. Smith did what his colleagues did, and what long experience had appeared to justify. On this occasion the lookouts saw the iceberg less than a minute before the ship struck it."],
+["E","The shortage of lifeboats is the best-known scandal of the story. The Titanic carried twenty boats with room for 1,178 people, which was little more than half the number on board that night and about a third of the number she was built to carry. Remarkably, this was more than the law demanded. The British regulations had been written in 1894, when the largest liners were a fraction of the Titanic's size, and they had not been revised since. During the planning stage Alexander Carlisle, a senior manager at the shipyard, had prepared a design that would have allowed the ship to carry many more boats, but the plan was not taken up. He later recalled that the decoration of the ship had been discussed for hours and the lifeboats for only a few minutes."],
+["F","Yet even the available places were not filled: more than 450 remained empty. One reason was that Captain Smith did not make the true situation clear to all of his officers, some of whom did not understand for a considerable time that the ship was certain to sink. Passengers, unaware of the danger, were naturally reluctant to exchange a warm and brightly lit liner for a small boat on a freezing sea. In addition, officers hesitated to lower the boats fully loaded because they feared that the boats might break under the weight. In fact the boats had been tested by the builders and were quite strong enough, but no one had passed this on. Nor had there been a proper lifeboat drill for the passengers."],
+["G","Another ship, the Californian, had stopped for the night among the ice only a few miles away. Members of her crew noticed white rockets in the sky and tried to make contact with a signal lamp, but they received no reply that they could understand. Her single wireless operator had finished his day's work and gone to bed shortly before the collision. His equipment was in perfect order, and there was no rule that it should be used around the clock. Nobody thought of waking him until the early morning, by which time the Titanic had been on the sea bed for hours."],
+["H","Inquiries were held on both sides of the Atlantic. Individuals were criticised, but the more valuable findings concerned the system in which they had worked. An international convention signed in London in 1914 required ships to carry enough lifeboat places for everyone on board, to hold regular drills and to keep a continuous wireless watch, and a patrol was established to report the position of ice. Each of these measures now seems obvious. That is perhaps the real lesson of the Titanic: great disasters are seldom the work of one careless person. They occur when a number of small weaknesses, each of them accepted as normal, happen to meet on the same night."]],
+groups:[
+{type:"Matching Paragraph Information",h:"Questions 27–31",p:"The passage has eight paragraphs, A–H. Which paragraph contains the following information?",
+ letters:"ABCDEFGH",qs:[
+ {n:27,q:"a reference to a safety idea that was not adopted",a:"E",ev:"the plan was not taken up",x:"Rancangan Carlisle untuk menambah sekoci tidak dipakai. “Not taken up” sama dengan “not adopted”."},
+ {n:28,q:"an explanation of why a nearby ship failed to help",a:"G",ev:"Her single wireless operator had finished his day's work and gone to bed",x:"Kapal Californian ada di dekat situ, tetapi operator radionya sudah tidur."},
+ {n:29,q:"a description of a structural feature intended to prevent sinking",a:"B",ev:"divided by steel walls into sixteen compartments whose doors could be closed in an emergency",x:"Fitur strukturnya adalah 16 kompartemen kedap air."},
+ {n:30,q:"details of international rules introduced after the disaster",a:"H",ev:"An international convention signed in London in 1914",x:"Paragraf H merinci aturannya: sekoci untuk semua orang, latihan rutin, dan radio yang dijaga terus."},
+ {n:31,q:"a contrast between past and present views of sea travel",a:"A",ev:"The people of the time saw matters differently",x:"Kita sekarang membayangkan perjalanan laut dulu berbahaya, sedangkan orang zaman itu menganggapnya aman."}]},
+{type:"List of Options",h:"Questions 32–34",p:"The writer mentions a number of factors related to poor communication which contributed to the disaster. Which THREE of the following factors are mentioned? Choose THREE letters, A–H.",
+ multi:{nums:[32,33,34],a:["B","E","H"],o:["The Titanic was travelling too fast.","Ships were not required to operate their wireless continuously.","There were not enough lifeboats on the ship.","The Titanic's wireless operators had stopped work for the night.","Ice warnings were not dealt with systematically.","The Californian's wireless had broken down.","The Titanic did not send up any rockets.","Captain Smith did not give his officers enough information."],
+ evs:["there was no rule that it should be used around the clock","the shipping industry had not agreed on any procedure for dealing with the information it provided","Captain Smith did not make the true situation clear to all of his officers"],
+ x:"Jawabannya B, E, dan H. Opsi A dan C memang disebut, tetapi bukan soal komunikasi. Opsi D, F, dan G bertentangan dengan teks: operator Titanic masih bekerja, radio Californian berfungsi baik, dan roketnya terlihat oleh awak Californian."}},
+{type:"Yes / No / Not Given",h:"Questions 35–40",p:"Do the following statements agree with the views of the writer? Choose YES if the statement agrees with the views of the writer, NO if it contradicts them, or NOT GIVEN if it is impossible to say what the writer thinks about this.",
+ tf:["YES","NO","NOT GIVEN"],qs:[
+ {n:35,q:"Captain Smith took risks that other captains of his time would have avoided.",a:"NO",ev:"Smith did what his colleagues did",x:"Menurut penulis, Smith justru melakukan hal yang sama dengan kapten lain."},
+ {n:36,q:"The Titanic carried fewer lifeboats than the law required.",a:"NO",ev:"this was more than the law demanded",x:"Jumlah sekocinya malah melebihi tuntutan hukum. Masalahnya, aturannya yang sudah usang."},
+ {n:37,q:"Carlisle left the shipyard because his design was rejected.",a:"NOT GIVEN",x:"Teks menyebut rancangannya tidak dipakai, tetapi tidak menyebut apakah atau kenapa dia keluar."},
+ {n:38,q:"The officers' fears about the strength of the lifeboats were unnecessary.",a:"YES",ev:"the boats had been tested by the builders and were quite strong enough",x:"Sekocinya sudah diuji dan cukup kuat, jadi ketakutan itu sebenarnya tidak perlu."},
+ {n:39,q:"First-class passengers were warned of the danger earlier than other passengers.",a:"NOT GIVEN",x:"Teks hanya menyebut “passengers” secara umum, tanpa membandingkan kelas."},
+ {n:40,q:"Major accidents usually have more than one cause.",a:"YES",ev:"great disasters are seldom the work of one careless person",x:"Kalimat terakhir menegaskan: bencana terjadi saat beberapa kelemahan kecil bertemu."}]}]}
+];
+const MINUTES=60, KEY="jakal-ielts-reading-1";
+/* Perkiraan konversi Academic Reading: [minimal benar, band] */
+const BANDS=[[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5],[2,2],[1,1],[0,0]];
+
+/* ===================== LOGIKA ===================== */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const LET="ABCDEFGH", esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const fresh=()=>({ans:{},multi:[],left:MINUTES*60,part:0,started:false,done:false});
+let st=fresh(); try{ st=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||"{}")); }catch(e){}
+const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} };
+let view="t", tick=null, last=0;
+const nums=g=>g.multi?g.multi.nums:g.qs.map(q=>q.n);
+const mmss=s=>{ s=Math.max(0,Math.ceil(s)); return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); };
+const answered=n=>n>=32&&n<=34?st.multi.length>n-32:!!st.ans[n];
+/* soal 32–34: tiap huruf benar bernilai 1, urutan bebas */
+function marks(){ const m={}; PARTS.forEach(p=>p.groups.forEach(g=>{
+  if(g.multi){ const ok=g.multi.a.filter(x=>st.multi.includes(x)).length; g.multi.nums.forEach((n,i)=>m[n]=i<ok); }
+  else g.qs.forEach(q=>m[q.n]=st.ans[q.n]===q.a); })); return m; }
+const bandOf=r=>BANDS.find(b=>r>=b[0])[1];
+function show(id){ ["intro","test","result"].forEach(x=>$("#"+x).hidden=x!==id); window.scrollTo(0,0); }
+function ask(t,p,y,n,cb){ $("#dT").textContent=t; $("#dP").textContent=p; $("#dY").textContent=y; $("#dN").textContent=n; const d=$("#dlg"); $("#dY").onclick=()=>{ d.close(); cb(); }; $("#dN").onclick=()=>d.close(); d.showModal(); }
+
+function intro(){
+  const phone=Math.min(innerWidth,screen.width||innerWidth)<740;
+  const go=st.started&&!st.done;
+  $("#intro").innerHTML=`<h1>Tryout IELTS Reading Test 1</h1><p class="lead">Simulasi IELTS Academic Reading dari Les Inggris Jakal.</p>
+  <div class="device"><div class="ic" aria-hidden="true">💻</div><div><b>Paling enak dikerjakan di laptop atau tablet</b><p>Kamu bakal baca teks panjang. Di layar lebar, teks dan soal tampil berdampingan, jadi nggak perlu bolak-balik.</p>
+  ${phone?`<p><b>Kamu sedang pakai layar kecil.</b> Kalau ada laptop atau tablet, pindah dulu sebelum mulai, karena jawaban tersimpan di perangkat ini saja. Kalau tetap mau di HP, pakai tombol Teks dan Soal untuk berpindah.</p>`:""}</div></div>
+  <table class="facts"><tr><td>Teks</td><td>3 teks panjang, makin lama makin sulit</td></tr><tr><td>Soal</td><td>40 soal</td></tr><tr><td>Waktu</td><td>60 menit, sekitar 20 menit per teks</td></tr><tr><td>Hasil</td><td>Skor, perkiraan band, dan pembahasan tiap soal</td></tr></table>
+  <h2>Sebelum mulai</h2><ul><li>Jawaban salah tidak mengurangi nilai, jadi jangan ada yang dikosongkan.</li><li>Jawaban tersimpan otomatis. Kalau halaman tertutup, waktunya berhenti dan bisa kamu lanjutkan.</li><li>Saat waktu habis, jawabanmu langsung dikumpulkan.</li></ul>
+  <div class="row"><button class="btn red" id="go">${go?`Lanjutkan, sisa ${mmss(st.left)}`:st.done?"Lihat hasil terakhir":"Mulai tes"}</button>${go||st.done?`<button class="btn" id="re">Ulangi dari awal</button>`:""}</div>`;
+  $("#go").onclick=()=>st.done?result():start();
+  if($("#re")) $("#re").onclick=()=>ask("Ulangi dari awal?","Jawaban dan hasil sebelumnya di perangkat ini akan dihapus.","Ya, ulangi","Batal",()=>{ st=fresh(); start(); });
+  show("intro");
+}
+function start(){ st.started=true; save(); view="t"; openTest(); last=Date.now(); clearInterval(tick); tick=setInterval(onTick,1000); }
+function onTick(){ const now=Date.now(); st.left-=(now-last)/1000; last=now; save(); paintTimer(); if(st.left<=0) submit(); }
+function paintTimer(){ const t=$("#timer"); t.hidden=st.done; t.textContent="⏱ "+mmss(st.left); t.classList.toggle("low",st.left<300); }
+function submit(){
+  if(st.done) return; clearInterval(tick); if($("#dlg").open) $("#dlg").close();
+  st.done=true; st.left=Math.max(0,st.left); save(); result();
+  const raw=Object.values(marks()).filter(Boolean).length;
+  if(window.parent!==window) window.parent.postMessage({type:"jakal-ielts-result",raw,band:bandOf(raw)},location.origin);
+}
+
+function openTest(n){
+  if(n) st.part=PARTS.findIndex(p=>p.groups.some(g=>nums(g).includes(n)));
+  const P=PARTS[st.part], R=st.done, m=R?marks():null;
+  $("#parts").innerHTML=PARTS.map((p,i)=>`<button data-p="${i}" class="${i===st.part?"on":""}">Teks ${i+1}</button>`).join("");
+  $("#passage").innerHTML=`<h2>${esc(P.title)}</h2><p class="instr">You should spend about 20 minutes on Questions ${P.range}, which are based on this passage.</p>`+P.paras.map(([l,t])=>`<p><span class="lab">${l}</span><span class="tx">${esc(t)}</span></p>`).join("");
+  const exp=(ok,mine,key,x,evs)=>R?`<div class="exp ${ok?"ok":""}" lang="id"><b>${ok?"Benar":`${mine?`Jawabanmu ${esc(mine)}, k`:"Tidak dijawab, k"}unci: ${esc(key)}`}</b><p>${esc(x)}</p>${evs.map((e,i)=>`<button data-ev="${esc(e)}">Lihat buktinya di teks${evs.length>1?" ("+(i+1)+")":""}</button>`).join(" ")}</div>`:"";
+  const dis=R?"disabled":"";
+  $("#questions").innerHTML=P.groups.map(g=>{
+    const box=g.opts?`<div class="opts">${g.opts.map(o=>`<div><b>${o[0]}</b><span>${esc(o[1])}</span></div>`).join("")}</div>`:"";
+    let body;
+    if(g.multi){ const M=g.multi, c=M.a.filter(a=>st.multi.includes(a)).length;
+      body=`<div class="q" id="q${M.nums[0]}"><div class="choices" style="margin-left:0">${M.o.map((o,i)=>`<label class="${R&&M.a.includes(LET[i])?"right":""}"><input type="checkbox" data-m="${LET[i]}" ${st.multi.includes(LET[i])?"checked":""} ${dis}><span><b>${LET[i]}</b>&nbsp; ${esc(o)}</span></label>`).join("")}</div>${exp(c===3,st.multi.join(", "),M.a.join(", ")+` (${c} dari 3 benar)`,M.x,M.evs)}</div>`;
+    } else body=g.qs.map(q=>{
+      const cur=st.ans[q.n]||"", list=g.opts?g.opts.map(o=>o[0]):g.letters?[...g.letters]:null, e=exp(R&&m[q.n],cur,q.a,q.x,q.ev?[q.ev]:[]);
+      const ctl=list?`<select data-n="${q.n}" aria-label="Jawaban nomor ${q.n}" ${dis}><option value="">–</option>${list.map(o=>`<option ${o===cur?"selected":""}>${o}</option>`).join("")}</select>`:"";
+      const ch=list?"":`<div class="choices ${g.tf?"tf":""}" role="radiogroup" aria-label="Jawaban nomor ${q.n}">${(g.tf||q.o).map((o,i)=>{ const v=g.tf?o:LET[i]; return `<label class="${R&&v===q.a?"right":""}"><input type="radio" name="r${q.n}" data-n="${q.n}" value="${v}" ${v===cur?"checked":""} ${dis}><span>${g.tf?o:`<b>${v}</b>&nbsp; ${esc(o)}`}</span></label>`; }).join("")}</div>`;
+      return `<div class="q" id="q${q.n}"><div class="qt"><span class="qn">${q.n}</span><span class="qx">${esc(q.q)}</span>${ctl}</div>${ch}${e}</div>`; }).join("");
+    return `<section class="grp"><h3>${g.h}</h3><p>${esc(g.p)}</p>${box}${body}</section>`; }).join("")
+   +(st.part<2?`<button class="btn" data-p="${st.part+1}">Lanjut ke Teks ${st.part+2}</button>`:R?"":`<button class="btn red" id="fin2">Kumpulkan jawaban</button>`);
+  $("#finish").textContent=R?"Hasil":"Kumpulkan";
+  $("#finish").onclick=R?result:confirmSubmit; if($("#fin2")) $("#fin2").onclick=confirmSubmit;
+  $$("#test [data-p]").forEach(b=>b.onclick=()=>{ st.part=+b.dataset.p; if(!R) save(); view="t"; openTest(); });
+  $$("#questions [data-n]").forEach(i=>i.onchange=()=>{ st.ans[i.dataset.n]=i.value; save(); paintNav(); });
+  $$("#questions [data-m]").forEach(i=>i.onchange=()=>{ st.multi=$$("#questions [data-m]:checked").map(x=>x.dataset.m); limit(); save(); paintNav(); });
+  $$("#questions [data-ev]").forEach(b=>b.onclick=()=>evidence(b.dataset.ev));
+  show("test"); setView(n?"q":view); paintTimer(); paintNav(); limit();
+  $("#passage").scrollTop=0; $("#questions").scrollTop=0; if(n) jump(n);
+}
+function limit(){ if(!st.done) $$("#questions [data-m]").forEach(i=>i.disabled=!i.checked&&st.multi.length>=3); }
+function setView(v){ view=v; $("#split").dataset.v=v; $$(".views button").forEach(b=>b.classList.toggle("on",b.dataset.v===v)); }
+$$(".views button").forEach(b=>b.onclick=()=>setView(b.dataset.v));
+function paintNav(){
+  const m=st.done?marks():null;
+  if($("#nav").children.length!==40){ $("#nav").innerHTML=Array.from({length:40},(_,i)=>`<button data-go="${i+1}">${i+1}</button>`).join("");
+    $$("#nav button").forEach(b=>b.onclick=()=>goQ(+b.dataset.go)); }
+  $$("#nav button").forEach(b=>{ const n=+b.dataset.go; b.className=m?(m[n]?"ok":"no"):answered(n)?"a":""; b.setAttribute("aria-label",`Soal ${n}${m?(m[n]?", benar":", salah"):answered(n)?", sudah dijawab":""}`); });
+}
+function goQ(n){ if(PARTS[st.part].groups.some(g=>nums(g).includes(n))){ setView("q"); jump(n); } else openTest(n); }
+function jump(n){ const e=$("#q"+(n>32&&n<35?32:n)); if(e) e.scrollIntoView({block:"start"}); }
+function evidence(ev){
+  $$("#passage .tx").forEach(s=>{ const t=s.textContent, i=t.indexOf(ev); s.innerHTML=i<0?esc(t):esc(t.slice(0,i))+"<mark>"+esc(ev)+"</mark>"+esc(t.slice(i+ev.length)); });
+  setView("t"); const k=$("#passage mark"); if(k) k.scrollIntoView({block:"center"});
+}
+function confirmSubmit(){ let e=0; for(let n=1;n<=40;n++) if(!answered(n)) e++;
+  ask("Kumpulkan jawaban?",e?`Masih ada ${e} soal kosong. Setelah dikumpulkan, jawaban tidak bisa diubah.`:"Semua soal sudah terjawab. Setelah dikumpulkan, jawaban tidak bisa diubah.","Kumpulkan","Kembali ke soal",submit); }
+function result(){
+  const m=marks(), raw=Object.values(m).filter(Boolean).length, band=bandOf(raw), used=MINUTES*60-st.left;
+  const rows=PARTS.flatMap(p=>p.groups).map(g=>{ const ns=nums(g); return [g.type,ns.filter(n=>m[n]).length,ns.length]; });
+  const weak=rows.filter(r=>r[1]<r[2]).sort((a,b)=>a[1]/a[2]-b[1]/b[2])[0];
+  $("#result").innerHTML=`<h1>Hasil IELTS Reading Test 1</h1><div class="score"><div class="main">Perkiraan band<b>${band.toFixed(1)}</b></div><div>Jawaban benar<b>${raw} / 40</b></div><div>Waktu terpakai<b>${mmss(used)}</b></div></div>
+  <p class="note">Band ini perkiraan dari tabel konversi umum IELTS Academic Reading, bukan skor resmi.</p>
+  <h2>Skor per tipe soal</h2><table class="types">${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]} / ${r[2]}</td></tr>`).join("")}</table>
+  <p>${weak?`Yang paling perlu dilatih: <b>${weak[0]}</b>.`:"Semua benar. Luar biasa!"}</p>
+  <div class="row" style="margin-top:20px"><button class="btn red" id="rv">Lihat pembahasan</button><button class="btn" id="re2">Ulangi tes</button></div>`;
+  $("#rv").onclick=()=>{ st.part=0; view="q"; openTest(); };
+  $("#re2").onclick=()=>ask("Ulangi tes?","Jawaban dan hasil ini akan dihapus dari perangkat.","Ya, ulangi","Batal",()=>{ st=fresh(); start(); });
+  show("result");
+}
+intro();
+</script>
+</body>
+</html>
